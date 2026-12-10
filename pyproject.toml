@@ -34,6 +34,7 @@ dev = [
 
 [tool.uv]
 default-groups = ["docs", "dev"]
+exclude-newer = "7 days"
 
 [tool.hatch.build.targets.sdist]
 include = ["sphinxcontrib"]
