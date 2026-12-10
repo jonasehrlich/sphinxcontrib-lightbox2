@@ -3,7 +3,6 @@ from typing import Any
 
 import pytest
 from docutils import nodes
-
 from sphinxcontrib.lightbox2 import end_lightbox_anchor, start_lightbox_anchor
 
 

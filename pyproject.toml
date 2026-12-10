@@ -3,7 +3,7 @@ name = "sphinxcontrib-lightbox2"
 version = "0.7.0"
 description = "Sphinx extension to add lightbox2 to each figure and image added in HTML"
 authors = [{ name = "Jonas Ehrlich", email = "jonas.ehrlich@gmail.com" }]
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 readme = "README.md"
 license = "MIT"
 dependencies = ["sphinx>=7"]
@@ -54,6 +54,7 @@ src = ["sphinxcontrib"]
 select = [
     "E",   # pycodestyle error rules
     "F",   # pycodestyle warning rules
+    "I",   # isort import rules
     "B",   # flake8-bugbear rules
     "S",   # flake8-bandit rules
     "PTH", # flake8-use-pathlib

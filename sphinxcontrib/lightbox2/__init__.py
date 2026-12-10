@@ -143,7 +143,7 @@ def html_visit_plantuml(self: HTML5Translator, node: nodes.Element) -> None:
         raise
 
 
-def html_visit_image(self: HTML5Translator, node: nodes.Element) -> None:
+def html_visit_image(self: HTML5Translator, node: nodes.image) -> None:
     """
     Node visitor for image nodes. This adds the lightbox2 anchor element before the image and calls
     ``HTML5Translator.visit_image`` afterwards.
@@ -158,7 +158,7 @@ def html_visit_image(self: HTML5Translator, node: nodes.Element) -> None:
     HTML5Translator.visit_image(self, node)
 
 
-def html_depart_image(self: HTML5Translator, node: nodes.Element) -> None:
+def html_depart_image(self: HTML5Translator, node: nodes.image) -> None:
     """Node departer for image nodes. This closes the lightbox2 anchor element after departing the
     image"""
     try:
