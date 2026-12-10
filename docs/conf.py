@@ -55,5 +55,6 @@ mermaid_output_format = "png"
 mermaid_params = []
 
 if any(var in os.environ for var in ("CI", "READTHEDOCS")):
-    # Required to build with sphinxcontrib-mermaid on containerized environments such as GitHub Actions and ReadTheDocs
+    # Required to build with sphinxcontrib-mermaid on containerized environments such as
+    # GitHub Actions and ReadTheDocs
     mermaid_params.extend(["-p", str(pathlib.Path(__file__).parent / "puppeteer-config.json")])

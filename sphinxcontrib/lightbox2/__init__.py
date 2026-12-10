@@ -29,8 +29,6 @@ else:
     __MERMAID_AVAILABLE__ = True
 
 try:
-    # Poetry requires the version to be defined in pyproject.toml, load the version from the metadata,
-    # this is the recommended approach https://github.com/python-poetry/poetry/pull/2366#issuecomment-652418094
     __version__ = importlib.metadata.version(__name__)
 except importlib.metadata.PackageNotFoundError:  # pragma: no cover
     # No metadata is available, this could be because the tool is running from source
@@ -121,7 +119,8 @@ def on_html_page_context(
 
 
 def html_visit_plantuml(self: HTML5Translator, node: nodes.Element) -> None:
-    """Node visitor that wraps the ``html_visit_plantuml`` visitor from the `sphinxcontrib.plantuml` extension."""
+    """Node visitor that wraps the ``html_visit_plantuml`` visitor from the `sphinxcontrib.plantuml`
+    extension."""
 
     if "html_format" in node:
         fmt = node["html_format"]
@@ -129,7 +128,10 @@ def html_visit_plantuml(self: HTML5Translator, node: nodes.Element) -> None:
         fmt = self.builder.config.plantuml_output_format
 
     with sphinxcontrib.plantuml._prepare_html_render(self, fmt, node) as (fileformats, _):
-        refnames = [sphinxcontrib.plantuml.generate_name(self, node, fileformat)[0] for fileformat in fileformats]
+        refnames = [
+            sphinxcontrib.plantuml.generate_name(self, node, fileformat)[0]
+            for fileformat in fileformats
+        ]
 
     start_lightbox_anchor(self, refnames[0])
     try:
@@ -149,13 +151,16 @@ def html_visit_image(self: HTML5Translator, node: nodes.Element) -> None:
     olduri = node["uri"]
     # Rewrite the URI if the environment knows about it
     if olduri in self.builder.images:
-        node["uri"] = posixpath.join(self.builder.imgpath, urllib.parse.quote(self.builder.images[olduri]))
+        node["uri"] = posixpath.join(
+            self.builder.imgpath, urllib.parse.quote(self.builder.images[olduri])
+        )
     start_lightbox_anchor(self, node["uri"])
     HTML5Translator.visit_image(self, node)
 
 
 def html_depart_image(self: HTML5Translator, node: nodes.Element) -> None:
-    """Node departer for image nodes. This closes the lightbox2 anchor element after departing the image the image"""
+    """Node departer for image nodes. This closes the lightbox2 anchor element after departing the
+    image"""
     try:
         HTML5Translator.depart_image(self, node)
     finally:
@@ -164,7 +169,8 @@ def html_depart_image(self: HTML5Translator, node: nodes.Element) -> None:
 
 def html_visit_mermaid(self: HTML5Translator, node: nodes.Element) -> None:
     """
-    Node visitor that wraps the ``html_visit_mermaid`` visitor from the `sphinxcontrib.mermaid` extension.
+    Node visitor that wraps the ``html_visit_mermaid`` visitor from the `sphinxcontrib.mermaid`
+    extension.
 
     This is only done if the format is configured to be png.
     """
@@ -178,7 +184,9 @@ def html_visit_mermaid(self: HTML5Translator, node: nodes.Element) -> None:
     options = node["options"]
     prefix = "mermaid"
 
-    hashkey = (code + str(options) + str(self.builder.config.mermaid_sequence_config)).encode("utf-8")
+    hashkey = (code + str(options) + str(self.builder.config.mermaid_sequence_config)).encode(
+        "utf-8"
+    )
     basename = f"{prefix}-{hashlib.sha1(hashkey).hexdigest()}"  # noqa: S324
     fname = f"{basename}.{_fmt}"
     relfn = posixpath.join(self.builder.imgpath, fname)
@@ -201,14 +209,19 @@ def setup(app: Sphinx) -> ExtensionMetadata:
 
     for option in CONFIG_OPTIONS:
         app.add_config_value(
-            option.sphinx_config_name(), default=option.default, rebuild="env", types=type(option.default)
+            option.sphinx_config_name(),
+            default=option.default,
+            rebuild="env",
+            types=type(option.default),
         )
 
     if __PLANTUML_AVAILABLE__:
         # sphinxcontrib.plantuml is available, require the extension to be setup before we continue
         app.setup_extension("sphinxcontrib.plantuml")
         # Get the translation handler for plantuml and replace it with our wrapper
-        app.add_node(sphinxcontrib.plantuml.plantuml, override=True, html=(html_visit_plantuml, None))
+        app.add_node(
+            sphinxcontrib.plantuml.plantuml, override=True, html=(html_visit_plantuml, None)
+        )
 
     if __MERMAID_AVAILABLE__:
         app.setup_extension("sphinxcontrib.mermaid")
