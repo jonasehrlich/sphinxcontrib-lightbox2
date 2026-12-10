@@ -9,13 +9,13 @@ jobs:
         python-version: ["3.11", "3.12", "3.13", "3.14", "3.15"]
 
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
       - run: sudo apt-get update
       - run: sudo apt-get install plantuml
       - name: Install Mermaid CLI
         run: npm install -g @mermaid-js/mermaid-cli
       - name: Install uv
-        uses: astral-sh/setup-uv@v7
+        uses: astral-sh/setup-uv@v10.4.2
         with:
           python-version: ${{ matrix.python-version }}
       - name: Install the dependencies
