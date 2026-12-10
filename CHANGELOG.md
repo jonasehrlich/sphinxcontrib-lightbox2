@@ -2,7 +2,7 @@
 
 # Changelog
 
-## v0.6.0
+## v0.7.0 (2027-12-10)
 
 * Add the `lightbox2_anchor_newlines` option for whitespace-free inline images. ([#3](https://github.com/jonasehrlich/sphinxcontrib-lightbox2/issues/3))
 
