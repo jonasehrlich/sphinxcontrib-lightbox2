@@ -2,6 +2,10 @@
 
 # Changelog
 
+## v0.6.0
+
+* Add the `lightbox2_anchor_newlines` option for whitespace-free inline images. ([#3](https://github.com/jonasehrlich/sphinxcontrib-lightbox2/issues/3))
+
 ## v0.6.0 (2026-03-25)
 
 * Fix an issue where the assets were copied into the first `html_static_path[0]`. This is problematic because the static path can be modified by other extensions. ([#2](https://github.com/jonasehrlich/sphinxcontrib-lightbox2/pull/2))

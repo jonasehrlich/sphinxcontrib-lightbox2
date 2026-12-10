@@ -97,12 +97,14 @@ def render_lightbox2_option_method_call(config: Config) -> str:
 
 def start_lightbox_anchor(self: HTML5Translator, uri: str) -> None:
     """Write the start of a lightbox anchor to the body"""
-    self.body.append(f"""<a href="{uri}" data-lightbox="image-set">\n""")
+    newline = "\n" if self.builder.config.lightbox2_anchor_newlines else ""
+    self.body.append(f'<a href="{uri}" data-lightbox="image-set">{newline}')
 
 
 def end_lightbox_anchor(self: HTML5Translator, node: nodes.Element) -> None:
     """Close the lightbox2 anchor element"""
-    self.body.append("</a>\n")
+    newline = "\n" if self.builder.config.lightbox2_anchor_newlines else ""
+    self.body.append(f"</a>{newline}")
 
 
 def on_html_page_context(
@@ -129,7 +131,7 @@ def html_visit_plantuml(self: HTML5Translator, node: nodes.Element) -> None:
     with sphinxcontrib.plantuml._prepare_html_render(self, fmt, node) as (fileformats, _):
         refnames = [sphinxcontrib.plantuml.generate_name(self, node, fileformat)[0] for fileformat in fileformats]
 
-    self.body.append(f"""<a href="{refnames[0]}" data-lightbox="image-set">\n""")
+    start_lightbox_anchor(self, refnames[0])
     try:
         sphinxcontrib.plantuml.html_visit_plantuml(self, node)
     except nodes.SkipNode:
@@ -181,7 +183,7 @@ def html_visit_mermaid(self: HTML5Translator, node: nodes.Element) -> None:
     fname = f"{basename}.{_fmt}"
     relfn = posixpath.join(self.builder.imgpath, fname)
 
-    self.body.append(f"""<a href="{relfn}" data-lightbox="image-set">\n""")
+    start_lightbox_anchor(self, relfn)
 
     try:
         sphinxcontrib.mermaid.html_visit_mermaid(self, node)
@@ -194,6 +196,8 @@ def html_visit_mermaid(self: HTML5Translator, node: nodes.Element) -> None:
 
 def setup(app: Sphinx) -> ExtensionMetadata:
     app.require_sphinx("7.0")
+
+    app.add_config_value("lightbox2_anchor_newlines", default=True, rebuild="html", types=bool)
 
     for option in CONFIG_OPTIONS:
         app.add_config_value(
